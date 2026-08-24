@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GO DZ — La plateforme algérienne pour vos déplacements, repas et livraisons. Ride, Food et Express.">
+  <meta name="keywords" content="GO DZ, Algérie, transport, livraison, food, express, VTC">
+  <meta name="theme-color" content="#00a878">
+  <title>GO DZ — Votre Algérie, autrement</title>
+
+  <style>
+    :root{
+      --green:#00a878;
+      --green-dark:#007a5a;
+      --black:#0b0d0c;
+      --white:#fff;
+      --muted:#66706c;
+      --light:#f5f8f7;
+      --border:#e5ebe8;
+      --shadow:0 18px 50px rgba(0,0,0,.08);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Arial,Helvetica,sans-serif;
+      color:var(--black);
+      background:var(--white);
+      line-height:1.6;
+    }
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+
+    header{
+      position:sticky;top:0;z-index:1000;
+      background:rgba(255,255,255,.95);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      height:76px;display:flex;align-items:center;justify-content:space-between;
+    }
+    .logo{
+      font-size:30px;font-weight:900;letter-spacing:-1.5px;color:var(--green);
+    }
+    nav{display:flex;gap:30px;align-items:center}
+    nav a{font-weight:700;font-size:15px}
+    nav a:hover{color:var(--green)}
+    .nav-btn{
+      background:var(--black);color:white;padding:11px 18px;border-radius:9px;
+    }
+
+    .hero{
+      min-height:650px;
+      display:flex;align-items:center;
+      background:
+        radial-gradient(circle at 85% 25%,rgba(255,255,255,.16),transparent 28%),
+        linear-gradient(135deg,var(--green),var(--green-dark));
+      color:white;
+      overflow:hidden;
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.15fr .85fr;
+      gap:50px;align-items:center;padding:85px 0;
+    }
+    .badge{
+      display:inline-block;padding:8px 13px;border:1px solid rgba(255,255,255,.3);
+      border-radius:30px;background:rgba(255,255,255,.1);
+      font-size:13px;font-weight:800;margin-bottom:20px;
+    }
+    h1{font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-3px;margin-bottom:22px}
+    .hero p{font-size:20px;max-width:650px;color:#effff9;margin-bottom:32px}
+    .buttons{display:flex;gap:13px;flex-wrap:wrap}
+    .btn{
+      display:inline-block;padding:15px 23px;border-radius:10px;font-weight:800;
+      transition:.2s;
+    }
+    .btn-dark{background:var(--black);color:white}
+    .btn-white{background:white;color:var(--black)}
+    .btn:hover{transform:translateY(-2px)}
+
+    .hero-card{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.22);
+      border-radius:25px;padding:30px;
+      box-shadow:0 30px 70px rgba(0,0,0,.15);
+    }
+    .phone{
+      background:#111;border-radius:25px;padding:10px;max-width:290px;margin:auto;
+    }
+    .phone-screen{
+      min-height:450px;border-radius:18px;
+      background:white;color:var(--black);padding:24px;
+      display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .phone-logo{font-size:25px;font-weight:900;color:var(--green)}
+    .map-box{
+      height:190px;border-radius:15px;
+      background:linear-gradient(135deg,#eef5f2,#dfeae6);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--green);font-weight:900;
+    }
+    .ride-row{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:13px;border:1px solid var(--border);border-radius:12px;margin-top:10px;
+    }
+
+    section{padding:90px 0}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 45px}
+    .eyebrow{color:var(--green);font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:13px}
+    h2{font-size:42px;line-height:1.1;letter-spacing:-1.5px;margin:10px 0 14px}
+    .section-head p{color:var(--muted);font-size:18px}
+
+    .services{background:var(--light)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{
+      background:white;border:1px solid var(--border);border-radius:18px;
+      padding:30px;box-shadow:var(--shadow);
+      transition:.2s;
+    }
+    .card:hover{transform:translateY(-5px)}
+    .icon{
+      width:54px;height:54px;border-radius:14px;background:#e8f8f3;
+      display:flex;align-items:center;justify-content:center;
+      font-size:25px;margin-bottom:20px;
+    }
+    .card h3{font-size:24px;margin-bottom:10px}
+    .card p{color:var(--muted)}
+    .tag{display:inline-block;margin-top:20px;color:var(--green);font-weight:800;font-size:14px}
+
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+    .feature{
+      padding:30px;border:1px solid var(--border);border-radius:17px;
+    }
+    .feature strong{display:block;font-size:19px;margin-bottom:7px}
+    .feature p{color:var(--muted)}
+
+    .about{background:var(--black);color:white}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .about p{color:#c7cfcc;font-size:18px}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .stat{border:1px solid #2a302e;border-radius:15px;padding:25px}
+    .stat b{font-size:30px;color:#53d8ae;display:block}
+
+    .contact{text-align:center}
+    .contact-box{
+      max-width:700px;margin:auto;padding:40px;border:1px solid var(--border);
+      border-radius:20px;box-shadow:var(--shadow)
+    }
+
+    footer{background:#050605;color:#9ca7a2;padding:30px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    footer strong{color:white}
+
+    @media(max-width:850px){
+      nav{display:none}
+      .hero-grid,.about-grid{grid-template-columns:1fr}
+      .hero{min-height:auto}
+      .cards{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr}
+      h2{font-size:34px}
+      .hero-grid{padding:65px 0}
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#accueil">GO DZ</a>
+    <nav>
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#pourquoi">Pourquoi GO DZ</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-btn" href="#contact">Nous contacter</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">🇩🇿 Une plateforme pensée pour l'Algérie</span>
+        <h1>GO DZ.<br>Tout simplement.</h1>
+        <p>
+          Une nouvelle façon de se déplacer, commander et se faire livrer.
+          GO DZ rassemble plusieurs services dans une seule plateforme.
+        </p>
+        <div class="buttons">
+          <a class="btn btn-dark" href="#services">Découvrir GO DZ</a>
+          <a class="btn btn-white" href="#contact">Nous contacter</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="phone">
+          <div class="phone-screen">
+            <div>
+              <div class="phone-logo">GO DZ</div>
+              <p style="color:#66706c;margin:5px 0 18px">Bonjour 👋</p>
+              <div class="map-box">GO DZ MAP</div>
+            </div>
+            <div>
+              <div class="ride-row"><span>🚗 Ride</span><b>Choisir</b></div>
+              <div class="ride-row"><span>🍔 Food</span><b>Choisir</b></div>
+              <div class="ride-row"><span>📦 Express</span><b>Choisir</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Nos services</span>
+        <h2>Une seule plateforme. Plusieurs solutions.</h2>
+        <p>GO DZ réunit les services essentiels dans une expérience simple et moderne.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="icon">🚗</div>
+          <h3>GO DZ Ride</h3>
+          <p>Déplacez-vous facilement avec différentes catégories de trajets adaptées à vos besoins.</p>
+          <span class="tag">Transport →</span>
+        </article>
+
+        <article class="card">
+          <div class="icon">🍔</div>
+          <h3>GO DZ Food</h3>
+          <p>Découvrez vos restaurants et repas préférés et profitez d'une expérience de commande simple.</p>
+          <span class="tag">Food →</span>
+        </article>
+
+        <article class="card">
+          <div class="icon">📦</div>
+          <h3>GO DZ Express</h3>
+          <p>Envoyez et recevez vos colis rapidement grâce à un service pensé pour les besoins quotidiens.</p>
+          <span class="tag">Livraison →</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pourquoi">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Pourquoi GO DZ</span>
+        <h2>Conçu pour une expérience simple.</h2>
+        <p>Une identité algérienne, une interface moderne et des services réunis au même endroit.</p>
+      </div>
+
+      <div class="features">
+        <div class="feature"><strong>🇩🇿 Pensé pour l'Algérie</strong><p>Une plateforme conçue autour des habitudes et besoins du marché algérien.</p></div>
+        <div class="feature"><strong>⚡ Simple et rapide</strong><p>Une expérience claire pour accéder rapidement au service recherché.</p></div>
+        <div class="feature"><strong>🔒 Sécurité et confiance</strong><p>Des fonctionnalités pensées pour renforcer la confiance entre utilisateurs et partenaires.</p></div>
+        <div class="feature"><strong>🎁 Récompenses</strong><p>Un système de fidélité et d'avantages pour les utilisateurs et les partenaires.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="apropos">
+    <div class="container about-grid">
+      <div>
+        <span class="eyebrow">À propos</span>
+        <h2>GO DZ est une ambition algérienne.</h2>
+        <p>
+          Notre objectif est de construire une plateforme utile, accessible et professionnelle
+          qui rassemble plusieurs services du quotidien dans une seule expérience.
+        </p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>3</b>Services principaux</div>
+        <div class="stat"><b>🇩🇿</b>Plateforme algérienne</div>
+        <div class="stat"><b>24/7</b>Une vision toujours disponible</div>
+        <div class="stat"><b>∞</b>Des possibilités pour demain</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <span class="eyebrow">Contact</span>
+        <h2>Construisons GO DZ ensemble.</h2>
+        <p style="color:#66706c;margin-bottom:25px">
+          Pour toute demande, partenariat ou information, contactez l'équipe GO DZ.
+        </p>
+        <a class="btn btn-dark" href="mailto:contact@godz.dz">Nous contacter</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div><strong>GO DZ</strong> — Votre Algérie, autrement.</div>
+    <div>© 2026 GO DZ — Tous droits réservés.</div>
+  </div>
+</footer>
+
+</body>
+</html>
